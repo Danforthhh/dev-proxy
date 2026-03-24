@@ -118,7 +118,7 @@ async function callGroq(messages, maxTokens, groqKey, stream = false, retries = 
 
   // Rate-limited — wait the exact time Groq tells us, then retry
   if (res.status === 429 && retries > 0) {
-    const retryAfter = parseFloat(res.headers.get('retry-after') ?? '2')
+    const retryAfter = Math.min(parseFloat(res.headers.get('retry-after') ?? '2'), 30) // cap at 30s max
     const waitMs = Math.ceil(retryAfter * 1000) + 300 // small buffer
     await new Promise(r => setTimeout(r, waitMs))
     return callGroq(messages, maxTokens, groqKey, stream, retries - 1)
@@ -224,7 +224,7 @@ function extractToolCalls(text) {
   for (const line of cleaned.split('\n')) {
     const t = line.trim()
     if (!t.startsWith('{') || !t.includes('__tool__')) continue
-    try { const p = JSON.parse(t); if (p.__tool__) calls.push(p) } catch {}
+    try { const p = JSON.parse(t); if (p.__tool__ && (p.query || p.url)) calls.push(p) } catch {}
   }
   return calls
 }
