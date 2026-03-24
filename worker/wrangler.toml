@@ -1,0 +1,11 @@
+name = "dev-proxy"
+main = "index.js"
+compatibility_date = "2024-09-23"
+
+# Secrets — set via CLI after deploy:
+#   npx wrangler secret put GROQ_API_KEY
+#   npx wrangler secret put TAVILY_API_KEY
+
+[[kv_namespaces]]
+binding = "STATS"
+id = "47fb6dbd771d44b980041d7c9f6e93a5"
