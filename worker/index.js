@@ -1,11 +1,11 @@
 /**
  * Dev Proxy — Cloudflare Worker
  *
- * Replaces paid Claude/Perplexity APIs with free Groq (Llama 3.3 70B) + Tavily search.
+ * Replaces paid Claude/Perplexity APIs with free Groq (Qwen3.6 27B) + Tavily search.
  * Used in DEV mode via the toggle pill in Wandr and Spyke.
  *
  * Routes:
- *   POST /anthropic/v1/messages       → Groq (Llama 3.3 70B), handles tool loop + streaming
+ *   POST /anthropic/v1/messages       → Groq (Qwen3.6 27B), handles tool loop + streaming
  *   POST /perplexity/chat/completions → Groq (OpenAI passthrough)
  *   GET  /stats                       → Tavily quota info
  *
@@ -14,7 +14,7 @@
  *   TAVILY_API_KEY
  */
 
-const GROQ_MODEL   = 'llama-3.3-70b-versatile'
+const GROQ_MODEL   = 'qwen/qwen3.6-27b'
 const GROQ_URL     = 'https://api.groq.com/openai/v1/chat/completions'
 const TAVILY_URL   = 'https://api.tavily.com/search'
 const TAVILY_LIMIT = 1000
